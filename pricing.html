@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code1 Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root {
+      --bg: #04041d;
+      --fg: #f6f7fb;
+      --accent: #5cf0d6;
+      --accent-2: #7bb0ff;
+      --muted: #c6c8d6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 20%, rgba(92, 240, 214, 0.18), transparent 35%),
+                  radial-gradient(circle at 70% 0%, rgba(123, 176, 255, 0.14), transparent 38%),
+                  var(--bg);
+      color: var(--fg);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      display: grid;
+      gap: 26px;
+    }
+
+    header {
+      text-align: center;
+      display: grid;
+      gap: 12px;
+    }
+
+    header span {
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 3vw + 1rem, 3.8rem);
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 640px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .plan {
+      background: rgba(9, 11, 26, 0.9);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan:hover {
+      transform: translateY(-8px);
+    }
+
+    .plan h3 {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .plan strong {
+      font-size: 2.6rem;
+      color: var(--accent);
+    }
+
+    .plan p {
+      margin: 0;
+      flex-grow: 1;
+      line-height: 1.6;
+    }
+
+    .plan ul {
+      padding-left: 20px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .back-link {
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <span>Project Code1</span>
+      <h1>Pricing plans made for every scale</h1>
+      <p>Choose the tier that matches your workflow. Every plan includes the same multilingual delivery and the animated presentation experience you saw on the main page.</p>
+      <button class="back-link cta-button" onclick="window.location.href='index.html'">Back to Code1</button>
+    </header>
+
+    <section class="pricing-grid">
+      <article class="plan">
+        <h3>Normal code</h3>
+        <strong>$3</strong>
+        <p>Up to 1000 words of focused code, quick turnaround, and a single refinement pass.</p>
+        <ul>
+          <li>HTML/CSS/JSON coverage</li>
+          <li>Proofed by G-Greatness</li>
+          <li>Standard delivery window</li>
+        </ul>
+        <button class="cta-button">Choose Normal</button>
+      </article>
+      <article class="plan">
+        <h3>Exp mode</h3>
+        <strong>$6</strong>
+        <p>Up to 2000 words with deeper exploration, longer collaboration, and a second tweak.</p>
+        <ul>
+          <li>Extended context review</li>
+          <li>Optional JSON schema export</li>
+          <li>Mini debugging support</li>
+        </ul>
+        <button class="cta-button">Choose Exp</button>
+      </article>
+      <article class="plan">
+        <h3>Ult-Exp mode</h3>
+        <strong>$8</strong>
+        <p>Up to 2800 words, priority queue, and a full loop with follow-up suggestions.</p>
+        <ul>
+          <li>Priority revision</li>
+          <li>In-depth style smoothing</li>
+          <li>Post-release recap</li>
+        </ul>
+        <button class="cta-button">Choose Ult-Exp</button>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Code1 | G-Greatness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root {
+      --bg: #02040f;
+      --fg: #f6f7fb;
+      --muted: #c6c8d6;
+      --accent: #5cf0d6;
+      --accent-2: #7bb0ff;
+      --card: rgba(10, 12, 30, 0.75);
+      --glass: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Space Grotesk', 'Sora', system-ui, sans-serif;
+      background: radial-gradient(circle at 18% 22%, rgba(92, 240, 214, 0.14), transparent 32%),
+                  radial-gradient(circle at 78% 14%, rgba(123, 176, 255, 0.16), transparent 28%),
+                  radial-gradient(circle at 52% 78%, rgba(255, 255, 255, 0.06), transparent 38%),
+                  var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: static;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(120deg, rgba(5, 7, 22, 0.92), rgba(5, 7, 22, 0.7));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: '';
+      width: 14px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 3.2vw + 1rem, 3.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--fg);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero .pricing-btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #3ddbcc, #75b2ff);
+      color: #030512;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 8px 22px rgba(92, 240, 214, 0.4);
+    }
+
+    .hero button:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 18px 90px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .country {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      min-height: 320px;
+      padding: 26px;
+      display: flex;
+      align-items: stretch;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background-color: #0a0c1e;
+      color: var(--fg);
+      isolation: isolate;
+      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.4s ease, transform 0.45s ease;
+      backdrop-filter: blur(1px);
+      background-clip: padding-box;
+    }
+
+    .country.syria {
+      border: 1px solid rgba(255, 215, 0, 0.8);
+      box-shadow: 0 14px 48px rgba(255, 215, 0, 0.16), 0 18px 52px rgba(0, 0, 0, 0.45);
+    }
+
+    .country::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(5, 8, 30, 0.75), rgba(5, 7, 24, 0.72));
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+    }
+
+    .country .beam {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(92, 240, 214, 0.22), transparent 28%),
+                  radial-gradient(circle at 70% 70%, rgba(123, 176, 255, 0.2), transparent 24%);
+      mix-blend-mode: screen;
+      z-index: 1;
+      animation: shimmer 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes shimmer {
+      from { transform: translate3d(-8px, 4px, 0); }
+      to   { transform: translate3d(8px, -6px, 0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .country-card {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 14px;
+      padding: 16px 18px 18px;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+      max-width: 760px;
+      transition: transform 0.2s ease, box-shadow 0.24s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+    }
+
+    .country-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .country-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .dialect {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .base {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .country {
+        padding: 20px;
+        min-height: 360px;
+      }
+
+      .country-card {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      margin-left: 4px;
+      background: var(--accent);
+      animation: blink 1s steps(1) infinite;
+      height: 1.05em;
+      transform: translateY(3px);
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 30;
+      box-shadow: 0 0 12px rgba(123, 176, 255, 0.4);
+      transform-origin: left center;
+    }
+
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orbs {
+      filter: blur(24px);
+      opacity: 0.75;
+      mix-blend-mode: screen;
+    }
+
+    .orb {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(123, 176, 255, 0.65), rgba(92, 240, 214, 0.05));
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { top: 8%; left: -6%; animation-duration: 20s; }
+    .orb-2 { bottom: 6%; right: -4%; animation-duration: 24s; background: radial-gradient(circle at 30% 30%, rgba(92, 240, 214, 0.6), rgba(123, 176, 255, 0.08)); }
+    .orb-3 { top: 30%; right: 20%; animation-duration: 22s; background: radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.3), rgba(92, 240, 214, 0.12)); }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(18px, -14px, 0) scale(1.08); }
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(transparent 96%, rgba(255, 255, 255, 0.05) 100%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 10%, transparent 10%, transparent 50%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.02) 60%, transparent 60%, transparent 100%);
+      background-size: 100% 3px, 9px 100%;
+      opacity: 0.1;
+      z-index: 2;
+    }
+
+    .pricing {
+      margin-top: 50px;
+      padding: 0 20px 60px;
+    }
+
+    .pricing h2 {
+      font-size: clamp(2rem, 3vw, 2.4rem);
+      margin-bottom: 18px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .price-card {
+      background: rgba(12, 15, 35, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 220px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(92, 240, 214, 0.9);
+    }
+
+    .price-card span {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .price-card strong {
+      font-size: 2.2rem;
+      display: block;
+      color: var(--accent);
+    }
+
+    .price-card p {
+      margin: 0;
+      color: var(--fg);
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+  <div class="fx-layer orbs">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="noise"></div>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">Project Code1 · G-Greatness</div>
+      <h1 id="hero-title"></h1>
+      <div class="hero-actions">
+        <div class="stack">
+          <div class="pill">HTML</div>
+          <div class="pill">CSS</div>
+          <div class="pill">JSON</div>
+          <div class="pill">Simple Python</div>
+        </div>
+      <button class="pricing-btn cta-button" onclick="window.location.href='pricing.html'">Pricing</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="countries"></main>
+
+
+
+  <script>
+    const heroTitle = "Introducing: Code1";
+
+    const countries = [
+      { name: "United Arab Emirates", code: "ae", accent: "أهلاً وسهلاً يا حبيبنا من الإمارات! نعلن عن Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. خلينا نبنيها سوا.", rtl: true },
+      { name: "Saudi Arabia", code: "sa", accent: "مرحباً يا صديقي من السعودية — بكل فخر نطلق Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. الله يعطيك العافية، ادعمنا.", rtl: true },
+      { name: "Qatar", code: "qa", accent: "هلا والله من الدوحة! Code1 جاهز لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. تعال انضم لمجلس المبرمجين.", rtl: true },
+      { name: "Bahrain", code: "bh", accent: "هلا من البحرين يا الغالي. Code1 يستقبل أي كود بـ HTML وCSS وJSON وبايثون بسيطة. تعال نرفع المستوى مع بعض.", rtl: true },
+      { name: "Oman", code: "om", accent: "مرحباً من مسقط، Code1 فاتح بابه لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. شوي شوي نحسنها.", rtl: true },
+      { name: "Kuwait", code: "kw", accent: "يا هلا من مدينة الكويت! Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. معاكم ندفع الكود لقدّام.", rtl: true },
+      { name: "Yemen", code: "ye", accent: "أهلاً من صنعاء وبسلام حار: Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. ما قصّرنا، شارك معنا.", rtl: true },
+      { name: "Jordan", code: "jo", accent: "يا مراحب من عمّان! Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. يلا خلينا نلمع الشغل.", rtl: true },
+      { name: "Lebanon", code: "lb", accent: "أهلا وسهلا من بيروت — بطريقتنا بنقول Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. يلا نعزّم الكود.", rtl: true },
+      { name: "Syria", code: "sy", accent: "أهلاً من الشام يا أخي. Code1 جاهز لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. بتصير أحلى بمساعدتك.", rtl: true },
+      { name: "Iraq", code: "iq", accent: "شلونك من بغداد! Code1 فاتح لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. يلا خلينا نسويها أكل.", rtl: true },
+      { name: "Palestine", code: "ps", accent: "أهلاً من فلسطين يا صديقي. Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. يلا على رواق نرتقي.", rtl: true },
+      { name: "Egypt", code: "eg", accent: "أهلاً وسهلاً من مصر يا جميل. Code1 لأي كود بـ HTML وCSS وJSON وبايثون بسيطة. يلا خلّي المشروع يكبر.", rtl: true },
+      { name: "Turkey", code: "tr", accent: "Merhaba dostum! Code1, HTML, CSS, JSON ve basit Python kodları için hazır. Haydi, beraber geliştirip büyütelim." },
+      { name: "Iran", code: "ir", accent: "Salaam az Tehran, dust-e aziz. Code1 baraye har code ba HTML, CSS, JSON va Python sade amade ast. Bia hamraah shav ta behtar beshe." },
+      { name: "Cyprus", code: "cy", accent: "Γεια σου απ' την Κύπρο! Το Code1 είναι έτοιμο για HTML, CSS, JSON και απλό Python. Έλα να το λειάνουμε μαζί.", rtl: false },
+      { name: "Armenia", code: "am", accent: "Բարև ձեզ Երևանից: Code1 պատրաստ է HTML, CSS, JSON և պարզ Python-ի համար։ Եկեք միասին կատարելագործենք այն այստեղ.", rtl: false },
+      { name: "Azerbaijan", code: "az", accent: "Salam, dostlar from Baku! Code1 hazirdir HTML, CSS, JSON և sadə Python üçün. Gəlin, birlikdə gücləndirək." },
+      { name: "Georgia", code: "ge", accent: "Gamarjoba megobrebo! Code1 mzad aris HTML, CSS, JSON da martivi Pythonistvis. Modit ertad gavzardot es proeqti." },
+      { name: "Afghanistan", code: "af", accent: "Salaam dost, az Kabul. Code1 baraye har code ba HTML, CSS, JSON wa Python-e sade tayar ast. Bia yakja behtar besazimash." },
+      { name: "Pakistan", code: "pk", accent: "Assalam-o-alaikum from Pakistan! Code1 tayyar hai HTML, CSS, JSON aur simple Python ke liye. Chalo mil ke isay aur behtar banatay hain." },
+      { name: "United States of America", code: "us", accent: "Hello from the United States! Code1 is open for any code in HTML, CSS, JSON, and simple Python. Help us build what the future wants us to build!" },
+    ];
+
+    const container = document.getElementById("countries");
+    const heroTitleEl = document.getElementById("hero-title");
+    const progressBar = document.getElementById("progress");
+
+    function typeText(el, text, speed = 24, done) {
+      if (el._typingInterval) {
+        clearInterval(el._typingInterval);
+      }
+      el.textContent = "";
+      let idx = 0;
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      el.appendChild(cursor);
+      el._typingInterval = setInterval(() => {
+        if (idx >= text.length) {
+          clearInterval(el._typingInterval);
+          el._typingInterval = null;
+          cursor.remove();
+          if (done) done();
+          return;
+        }
+        cursor.insertAdjacentText("beforebegin", text[idx]);
+        idx += 1;
+      }, speed);
+    }
+
+    function observeSections(sections) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const target = entry.target;
+          const accentEl = target.querySelector(".dialect");
+
+          if (entry.isIntersecting) {
+            target.classList.add("visible");
+            if (accentEl) {
+              const text = accentEl.dataset.fulltext || accentEl.textContent;
+              typeText(accentEl, text, 14);
+            }
+          } else {
+            target.classList.remove("visible");
+            if (accentEl) {
+              if (accentEl._typingInterval) {
+                clearInterval(accentEl._typingInterval);
+                accentEl._typingInterval = null;
+              }
+              accentEl.textContent = "";
+            }
+          }
+        });
+      }, { threshold: 0.2 });
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+    function applyTilt(section) {
+      const card = section.querySelector(".country-card");
+      const beam = section.querySelector(".beam");
+      if (!card) return;
+
+      section.addEventListener("pointermove", (e) => {
+        const rect = section.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotX = y * -6;
+        const rotY = x * 6;
+        card.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
+        if (beam) {
+          beam.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
+        }
+      });
+
+      section.addEventListener("pointerleave", () => {
+        card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0)";
+        if (beam) {
+          beam.style.transform = "";
+        }
+      });
+    }
+
+    function trackProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = window.scrollY;
+      const pct = Math.max(0, Math.min(1, scrolled / (scrollable || 1)));
+      progressBar.style.width = `${pct * 100}%`;
+      requestAnimationFrame(trackProgress);
+    }
+
+    typeText(heroTitleEl, heroTitle, 18);
+
+    countries.forEach(country => {
+      const section = document.createElement("section");
+      section.className = "country";
+      if (country.name === "Syria") {
+        section.classList.add("syria");
+      }
+
+      const layers = [
+        "linear-gradient(130deg, rgba(4, 8, 28, 0.86), rgba(4, 7, 22, 0.7))",
+        `url('https://flagcdn.com/${country.code}.svg')`
+      ];
+
+      if (country.altCode) {
+        layers.push(`url('https://flagcdn.com/${country.altCode}.svg')`);
+      }
+
+      section.style.backgroundImage = layers.join(", ");
+      section.style.backgroundSize = country.altCode ? "cover, 54%, 54%" : "cover, cover";
+      section.style.backgroundPosition = country.altCode ? "center, -8% center, 108% center" : "center, center";
+      section.style.backgroundRepeat = "no-repeat";
+      section.style.backgroundBlendMode = country.altCode ? "overlay, screen, screen" : "overlay, screen";
+
+      const beam = document.createElement("div");
+      beam.className = "beam";
+
+      const card = document.createElement("div");
+      card.className = "country-card";
+
+      const head = document.createElement("div");
+      head.className = "country-head";
+
+      const name = document.createElement("div");
+      name.className = "country-name";
+      name.textContent = country.name;
+
+      head.appendChild(name);
+
+      const accent = document.createElement("p");
+      accent.className = country.rtl ? "dialect rtl" : "dialect";
+      accent.dataset.fulltext = country.accent;
+      accent.textContent = "";
+
+      card.appendChild(head);
+      card.appendChild(accent);
+
+      section.appendChild(beam);
+      section.appendChild(card);
+
+      container.appendChild(section);
+
+      applyTilt(section);
+    });
+
+    observeSections([...document.querySelectorAll(".country")]);
+    trackProgress();
+  </script>
+</body>
+</html>

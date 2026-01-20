@@ -1,0 +1,57 @@
+:root {
+  --primary-gradient: linear-gradient(120deg, #3ddbcc, #75b2ff);
+  --accent: #5cf0d6;
+  --accent-soft: rgba(123, 176, 255, 0.4);
+  --dark-panel: rgba(9, 11, 26, 0.85);
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Shared backgrounds and panels */
+.frosted-panel {
+  background: var(--dark-panel);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.gradient-panel {
+  background: radial-gradient(circle at 30% 20%, rgba(92, 240, 214, 0.2), transparent 45%),
+              radial-gradient(circle at 70% 0%, rgba(123, 176, 255, 0.16), transparent 48%),
+              #04041d;
+}
+
+.cta-button {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 22px;
+  font-weight: 600;
+  color: #030512;
+  background: var(--primary-gradient);
+  box-shadow: 0 10px 26px rgba(93, 240, 214, 0.35);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(93, 240, 214, 0.45);
+}
+
+.supporting-tone {
+  color: var(--accent-soft);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+@keyframes floatPulse {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.orb-soft {
+  animation: floatPulse 6s ease-in-out infinite;
+}

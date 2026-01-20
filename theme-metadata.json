@@ -1,0 +1,18 @@
+{
+  "name": "Code1 Theme",
+  "palette": {
+    "background": "#02040f",
+    "secondary": "#04041d",
+    "accent": "#5cf0d6",
+    "gradient": "linear-gradient(120deg, #3ddbcc, #75b2ff)",
+    "text": "#f6f7fb"
+  },
+  "fonts": [
+    "Space Grotesk",
+    "Sora"
+  ],
+  "cta": {
+    "primary": "Back to Code1",
+    "pricing": "Choose Plan"
+  }
+}
