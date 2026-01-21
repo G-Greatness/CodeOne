@@ -1,9 +1,9 @@
 :root {
-  --primary-gradient: linear-gradient(120deg, #3ddbcc, #75b2ff);
-  --accent: #5cf0d6;
-  --accent-soft: rgba(123, 176, 255, 0.4);
-  --dark-panel: rgba(9, 11, 26, 0.85);
-  --card-border: rgba(255, 255, 255, 0.08);
+  --primary-gradient: linear-gradient(120deg, #ffffff, #d0d0d0);
+  --accent: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.6);
+  --dark-panel: rgba(0, 0, 0, 0.85);
+  --card-border: rgba(255, 255, 255, 0.18);
 }
 
 /* Shared backgrounds and panels */

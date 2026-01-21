@@ -10,11 +10,11 @@
   <link rel="stylesheet" href="shared.css">
   <style>
     :root {
-      --bg: #04041d;
-      --fg: #f6f7fb;
-      --accent: #5cf0d6;
-      --accent-2: #7bb0ff;
-      --muted: #c6c8d6;
+      --bg: #010101;
+      --fg: #fdfdfd;
+      --accent: #ffffff;
+      --accent-2: #bfbfbf;
+      --muted: #d8d8d8;
     }
 
     * {
@@ -24,25 +24,55 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 30% 20%, rgba(92, 240, 214, 0.18), transparent 35%),
-                  radial-gradient(circle at 70% 0%, rgba(123, 176, 255, 0.14), transparent 38%),
-                  var(--bg);
-      color: var(--fg);
       font-family: 'Space Grotesk', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 27%, transparent 70%, rgba(255, 255, 255, 0.05) 72%),
+        linear-gradient(315deg, rgba(0, 0, 0, 0.4) 21%, transparent 23%, transparent 75%, rgba(0, 0, 0, 0.35) 77%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18) 30%, transparent 32%, transparent 68%, rgba(0, 0, 0, 0.32) 70%);
+      background-size: 60% 60%, 70% 70%, 80% 80%;
+      background-position: left center, center, right center;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1), transparent 60%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .page {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 40px 20px 70px;
       display: grid;
-      gap: 26px;
+      gap: 32px;
+      position: relative;
     }
 
     header {
       text-align: center;
       display: grid;
       gap: 12px;
+      background: rgba(0, 0, 0, 0.95);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 32px 24px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
     }
 
     header span {
@@ -71,26 +101,28 @@
     }
 
     .plan {
-      background: rgba(9, 11, 26, 0.9);
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-      transition: transform 0.3s ease;
+      background: radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+                  rgba(6, 6, 6, 0.95);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 32px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s ease, border-color 0.4s ease;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .plan:hover {
-      transform: translateY(-8px);
+      transform: translateY(-10px);
+      border-color: rgba(255, 255, 255, 0.9);
     }
 
     .plan h3 {
       margin: 0;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
-      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
@@ -103,6 +135,7 @@
       margin: 0;
       flex-grow: 1;
       line-height: 1.6;
+      color: var(--muted);
     }
 
     .plan ul {
@@ -137,7 +170,7 @@
           <li>Proofed by G-Greatness</li>
           <li>Standard delivery window</li>
         </ul>
-        <button class="cta-button">Choose Normal</button>
+        <button class="cta-button" onclick="window.location.href='https://stt.gg/e7XDabxG'">Choose Normal</button>
       </article>
       <article class="plan">
         <h3>Exp mode</h3>
@@ -148,7 +181,7 @@
           <li>Optional JSON schema export</li>
           <li>Mini debugging support</li>
         </ul>
-        <button class="cta-button">Choose Exp</button>
+        <button class="cta-button" onclick="window.location.href='https://stt.gg/e7XDabxG'">Choose Exp</button>
       </article>
       <article class="plan">
         <h3>Ult-Exp mode</h3>
@@ -159,7 +192,7 @@
           <li>In-depth style smoothing</li>
           <li>Post-release recap</li>
         </ul>
-        <button class="cta-button">Choose Ult-Exp</button>
+        <button class="cta-button" onclick="window.location.href='https://stt.gg/e7XDabxG'">Choose Ult-Exp</button>
       </article>
     </section>
   </div>
